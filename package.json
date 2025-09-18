@@ -1,0 +1,40 @@
+{
+  "name": "@sedaily/bigkinds-mcp",
+  "version": "1.0.0",
+  "description": "BigKinds Korean News Search MCP Server - STDIO-based implementation",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "npx @modelcontextprotocol/inspector dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "bigkinds",
+    "news",
+    "korean",
+    "stdio",
+    "ai"
+  ],
+  "author": "Seoul Economic Daily",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.6.0",
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sedaily/bigkinds-mcp-server.git"
+  }
+}

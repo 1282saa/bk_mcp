@@ -1,0 +1,173 @@
+{
+  "name": "@sedaily/bigkinds-mcp",
+  "version": "1.0.0",
+  "description": "BigKinds Korean News Search MCP Server - Search and analyze Korean news articles",
+  "author": "Seoul Economic Daily",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "icon": "📰",
+  "categories": ["news", "search", "korean", "media", "analysis"],
+  "pricing": "free",
+  "tools": [
+    {
+      "name": "search_news",
+      "description": "Search Korean news articles from BigKinds database with various filters",
+      "parameters": {
+        "query": {
+          "type": "string",
+          "description": "Search keywords (e.g., '삼성전자', 'AI 규제')",
+          "required": true
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date in YYYY-MM-DD format (e.g., '2024-01-01')",
+          "required": false
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date in YYYY-MM-DD format (e.g., '2024-12-31')",
+          "required": false
+        },
+        "providers": {
+          "type": "array",
+          "description": "News providers to filter (e.g., ['경향신문', '중앙일보'])",
+          "required": false,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "examples": [
+        {
+          "description": "Search for Samsung Electronics news",
+          "params": {
+            "query": "삼성전자 반도체"
+          }
+        },
+        {
+          "description": "Search AI news from last month",
+          "params": {
+            "query": "인공지능 AI",
+            "startDate": "2024-11-01",
+            "endDate": "2024-11-30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_issue_ranking",
+      "description": "Get trending news issues and hot topics for a specific date",
+      "parameters": {
+        "date": {
+          "type": "string",
+          "description": "Target date in YYYY-MM-DD format (defaults to today)",
+          "required": false
+        }
+      },
+      "examples": [
+        {
+          "description": "Get today's trending topics",
+          "params": {}
+        },
+        {
+          "description": "Get trending topics for specific date",
+          "params": {
+            "date": "2024-12-01"
+          }
+        }
+      ]
+    },
+    {
+      "name": "get_keyword_trend",
+      "description": "Analyze keyword trend over time to see how frequently a topic appears in news",
+      "parameters": {
+        "keyword": {
+          "type": "string",
+          "description": "Keyword to analyze (e.g., 'ESG', '부동산')",
+          "required": true
+        },
+        "period": {
+          "type": "string",
+          "description": "Analysis period: 'daily' (7 days), 'weekly' (4 weeks), or 'monthly' (3 months)",
+          "required": false,
+          "enum": ["daily", "weekly", "monthly"],
+          "default": "daily"
+        }
+      },
+      "examples": [
+        {
+          "description": "Analyze AI trend daily",
+          "params": {
+            "keyword": "인공지능",
+            "period": "daily"
+          }
+        },
+        {
+          "description": "Analyze ESG trend monthly",
+          "params": {
+            "keyword": "ESG",
+            "period": "monthly"
+          }
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "BIGKINDS_ACCESS_KEY": {
+      "description": "BigKinds API access key (Get from https://www.bigkinds.or.kr)",
+      "required": true,
+      "secret": true
+    },
+    "BIGKINDS_API_URL": {
+      "description": "BigKinds API URL",
+      "required": false,
+      "default": "https://tools.kinds.or.kr",
+      "secret": false
+    }
+  },
+  "repository": "https://github.com/sedaily/bigkinds-mcp-server",
+  "homepage": "https://github.com/sedaily/bigkinds-mcp-server",
+  "documentation": "https://github.com/sedaily/bigkinds-mcp-server/wiki",
+  "bugs": "https://github.com/sedaily/bigkinds-mcp-server/issues",
+  "tags": [
+    "news",
+    "korean",
+    "bigkinds",
+    "search",
+    "media",
+    "journalism",
+    "서울경제",
+    "뉴스검색",
+    "한국뉴스",
+    "언론"
+  ],
+  "requirements": {
+    "node": ">=18.0.0"
+  },
+  "support": {
+    "email": "mcp@sedaily.com",
+    "documentation": "https://github.com/sedaily/bigkinds-mcp-server/blob/main/README.md"
+  },
+  "examples": [
+    {
+      "title": "최신 뉴스 검색",
+      "description": "특정 주제에 대한 최신 뉴스를 검색합니다",
+      "prompt": "삼성전자 관련 오늘 뉴스를 찾아줘"
+    },
+    {
+      "title": "트렌드 분석",
+      "description": "키워드의 시간별 트렌드를 분석합니다",
+      "prompt": "최근 일주일간 'AI' 키워드 트렌드를 보여줘"
+    },
+    {
+      "title": "이슈 랭킹",
+      "description": "오늘의 주요 이슈를 확인합니다",
+      "prompt": "오늘 가장 핫한 뉴스 이슈가 뭐야?"
+    }
+  ],
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  }
+}

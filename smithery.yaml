@@ -1,0 +1,23 @@
+name: bigkinds-mcp
+version: 1.0.0
+description: BigKinds Korean News Search MCP Server
+author: Seoul Economic Daily
+license: MIT
+
+build:
+  type: node
+  entry: dist/index.js
+  runtime: node20
+  scripts:
+    prebuild: npm install
+    build: npm run build
+
+environment:
+  BIGKINDS_ACCESS_KEY:
+    description: BigKinds API access key
+    required: false
+    secret: true
+  BIGKINDS_API_URL:
+    description: BigKinds API URL
+    default: https://tools.kinds.or.kr
+    required: false

@@ -13,7 +13,7 @@ import dotenv from 'dotenv';
 // Load environment variables
 dotenv.config();
 
-// Configuration
+// Configuration - Allow server to start without API key for initialization
 const BIGKINDS_API_KEY = process.env.BIGKINDS_ACCESS_KEY || '';
 const BIGKINDS_API_URL = process.env.BIGKINDS_API_URL || 'https://tools.kinds.or.kr';
 
@@ -27,7 +27,14 @@ class BigKindsClient {
     this.apiUrl = apiUrl;
   }
 
+  private checkApiKey(): void {
+    if (!this.apiKey) {
+      throw new Error('BigKinds API key is not configured. Please set BIGKINDS_ACCESS_KEY environment variable.');
+    }
+  }
+
   async searchNews(query: string, startDate?: string, endDate?: string, providers?: string[]) {
+    this.checkApiKey();
     try {
       const response = await axios.post(
         `${this.apiUrl}/api/news/search`,
@@ -71,6 +78,7 @@ class BigKindsClient {
   }
 
   async getIssueRanking(date?: string) {
+    this.checkApiKey();
     try {
       const response = await axios.post(
         `${this.apiUrl}/api/issue/ranking`,
@@ -103,6 +111,7 @@ class BigKindsClient {
   }
 
   async getKeywordTrend(keyword: string, period: string = 'daily') {
+    this.checkApiKey();
     try {
       const response = await axios.post(
         `${this.apiUrl}/api/trend/keyword`,
@@ -242,11 +251,14 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 
 // Handle tool execution
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
-  const { name, arguments: args } = request.params;
+  const { name, arguments: args = {} } = request.params;
 
   try {
     switch (name) {
       case 'search_news': {
+        if (!args.query) {
+          throw new Error('Query parameter is required');
+        }
         const results = await bigkindsClient.searchNews(
           args.query as string,
           args.startDate as string,
@@ -264,7 +276,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       case 'get_issue_ranking': {
-        const results = await bigkindsClient.getIssueRanking(args.date as string);
+        const results = await bigkindsClient.getIssueRanking(args?.date as string);
         return {
           content: [
             {
@@ -276,6 +288,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       case 'get_keyword_trend': {
+        if (!args.keyword) {
+          throw new Error('Keyword parameter is required');
+        }
         const results = await bigkindsClient.getKeywordTrend(
           args.keyword as string,
           args.period as string
@@ -312,7 +327,12 @@ async function main() {
   await server.connect(transport);
 
   // Log to stderr to avoid interfering with STDIO protocol
-  console.error('BigKinds MCP Server started successfully');
+  if (!BIGKINDS_API_KEY) {
+    console.error('Warning: BigKinds API key not configured. Server will start but API calls will fail.');
+    console.error('Please set BIGKINDS_ACCESS_KEY environment variable to use the tools.');
+  } else {
+    console.error('BigKinds MCP Server started successfully');
+  }
 }
 
 main().catch((error) => {
